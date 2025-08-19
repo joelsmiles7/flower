@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-Flower - Product Detail</title>
+    <!-- Bootstrap v5.1.1 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        xintegrity="sha384-F3w7mX95PdgyTmZZMECAngseQBkM3HtG90C6752765h2s3J3O1w5y4z1zK3z6hJ1" crossorigin="anonymous">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom Styles -->
+    <style>
+        .product-image-main {
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-thumbnails img {
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-thumbnails img:hover,
+        .product-thumbnails img.active {
+            border-color: #f8c9d1;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-title {
+            color: #343a40;
+        }
+
+        .product-price {
+            color: #e83e8c;
+            font-weight: bold;
+        }
+
+        .btn-add-to-cart {
+            background-color: #e83e8c;
+            border-color: #e83e8c;
+            border-radius: 50px;
+            padding: 12px 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: #d12e7a;
+            border-color: #d12e7a;
+        }
+
+        .card-recommendations {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card-recommendations:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img-top-recommendation {
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .footer {
+            background: pink;
+            height: 70vh;
+        }
+
+        .footer-container {
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-top: 2rem;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .menu>a {
+            text-decoration: none;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .menu h3 {
+            color: black;
+            font-size: 25px;
+            padding: 0.1rem 0;
+            font-weight: 700;
+        }
+
+        .footer {
+            background-color: #f8c9d1;
+            color: white;
+        }
+
+        .footer .menu a {
+            display: block;
+            color: white;
+            font-size: 15px;
+            padding: .1rem 0;
+        }
+
+        .footer .menu a:hover {
+            color: deeppink;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .5s ease-in;
+        }
+
+        .footer .menu a img {
+            margin-top: 1px;
+        }
+
+        .footer .credit {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 2.5rem;
+            font-size: 2rem;
+            color: #333;
+            border-top: .1rem solid rgba(0, 0, 0, 0.1);
+        }
+
+        .footer .end-text span {
+            color: deeppink;
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            /* styles */
+        }
+
+        /* Extra small devices */
+        @media (min-width: 481px) and (max-width: 767px) {
+            /* styles */
+        }
+
+        /* Small tablets */
+        @media (min-width: 768px) and (max-width: 991px) {
+            /* styles */
+        }
+
+        /* Large tablets/Laptops */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            /* styles */
+        }
+
+        /* Desktops */
+        @media (min-width: 1200px) and (max-width: 1919px) {
+            /* styles */
+        }
+
+        /* Extra large screens */
+        @media (min-width: 1920px) {
+            /* styles */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Z-Flower</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-black" href="products.html">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-black" href="about.html">About</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+        <!-- Product Detail Section -->
+        <div class="container my-5">
+            <div class="row">
+                <!-- Product Image & Thumbnails Column -->
+                <div class="col-12 col-lg-6 mb-4 mb-lg-0">
+                    <div class="row mb-3">
+                        <div class="col-12 text-center">
+                            <!-- Main Product Image -->
+                            <img src="10.jpg" class="img-fluid product-image-main" alt="Pink Tulip Bouquet">
+                        </div>
+                    </div>
+                    <div class="row g-2 justify-content-center">
+                        <!-- Product Thumbnails -->
+                        <div class="col-3 col-md-2">
+                            <img src="11.jpg" class="img-fluid product-thumbnails" alt="Thumbnail 1">
+                        </div>
+                        <div class="col-3 col-md-2">
+                            <img src="12.jpg" class="img-fluid product-thumbnails" alt="Thumbnail 2">
+                        </div>
+                        <div class="col-3 col-md-2">
+                            <img src="13.jpg" class="img-fluid product-thumbnails" alt="Thumbnail 3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Details Column -->
+                <div class="col-12 col-lg-6">
+                    <!-- Product Title and Pricing -->
+                    <h1 class="product-title display-4 fw-bold">Elegant Pink Tulip Bouquet</h1>
+                    <p class="product-price fs-2 my-3">$59.99</p>
+
+                    <!-- Star Rating (using Font Awesome) -->
+                    <div class="mb-4">
+                        <span class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </span>
+                        <span class="text-muted">(4.5/5.0 - 128 Reviews)</span>
+                    </div>
+
+                    <!-- Product Description -->
+                    <p class="text-muted">
+                        Our Elegant Pink Tulip Bouquet is a classic statement of grace and beauty. Each stem is
+                        hand-selected and expertly arranged to create a stunning display of soft color and natural
+                        elegance.
+                        Perfect for anniversaries, birthdays, or just to brighten someone's day.
+                    </p>
+
+                    <!-- Product Options (e.g., Color, Size) -->
+                    <div class="row my-4">
+                        <div class="col-12 col-sm-6 mb-3">
+                            <label for="flower-size" class="form-label fw-bold">Bouquet Size</label>
+                            <select class="form-select" id="flower-size" aria-label="Bouquet size selection">
+                                <option selected>Standard</option>
+                                <option value="1">Deluxe (+ $15)</option>
+                                <option value="2">Grand (+ $30)</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 mb-3">
+                            <label for="flower-color" class="form-label fw-bold">Flower Color</label>
+                            <select class="form-select" id="flower-color" aria-label="Flower color selection">
+                                <option selected>Pink</option>
+                                <option value="1">White</option>
+                                <option value="2">Mixed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart Button -->
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-add-to-cart btn-lg text-white">
+                            <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Section -->
+            <div class="row my-5">
+                <div class="col-12">
+                    <h2 class="text-center mb-4">You might also like...</h2>
+                    <div class="row g-4">
+                        <!-- Recommendation Card 1 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="14.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Red Rose Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Classic Red Roses</h5>
+                                    <p class="card-text text-muted">$45.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 2 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="15.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Cheery Sunflower Arrangement">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Sunny Sunflowers</h5>
+                                    <p class="card-text text-muted">$39.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 3 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="16.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Mixed Seasonal Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Mixed Seasonal Bouquet</h5>
+                                    <p class="card-text text-muted">$65.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 4 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="16.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Elegant White Lilies">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Elegant White Lilies</h5>
+                                    <p class="card-text text-muted">$55.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="17.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Red Rose Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Classic Red Roses</h5>
+                                    <p class="card-text text-muted">$45.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 2 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="18.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Cheery Sunflower Arrangement">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Sunny Sunflowers</h5>
+                                    <p class="card-text text-muted">$39.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 3 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="19.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Mixed Seasonal Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Mixed Seasonal Bouquet</h5>
+                                    <p class="card-text text-muted">$65.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 4 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="20.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Elegant White Lilies">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Elegant White Lilies</h5>
+                                    <p class="card-text text-muted">$55.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="21.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Red Rose Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Classic Red Roses</h5>
+                                    <p class="card-text text-muted">$45.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 2 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="22.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Cheery Sunflower Arrangement">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Sunny Sunflowers</h5>
+                                    <p class="card-text text-muted">$39.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 3 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="23.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Mixed Seasonal Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Mixed Seasonal Bouquet</h5>
+                                    <p class="card-text text-muted">$65.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 4 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="24.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Elegant White Lilies">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Elegant White Lilies</h5>
+                                    <p class="card-text text-muted">$55.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="25.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Red Rose Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Classic Red Roses</h5>
+                                    <p class="card-text text-muted">$45.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 2 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="26.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Cheery Sunflower Arrangement">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Sunny Sunflowers</h5>
+                                    <p class="card-text text-muted">$39.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 3 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="27.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Mixed Seasonal Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Mixed Seasonal Bouquet</h5>
+                                    <p class="card-text text-muted">$65.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 4 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="28.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Elegant White Lilies">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Elegant White Lilies</h5>
+                                    <p class="card-text text-muted">$55.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="29.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Red Rose Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Classic Red Roses</h5>
+                                    <p class="card-text text-muted">$45.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 2 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="30.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Cheery Sunflower Arrangement">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Sunny Sunflowers</h5>
+                                    <p class="card-text text-muted">$39.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 3 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="31.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Mixed Seasonal Bouquet">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Mixed Seasonal Bouquet</h5>
+                                    <p class="card-text text-muted">$65.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recommendation Card 4 -->
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 card-recommendations">
+                                <img src="32.jpg" class="card-img-top card-img-top-recommendation"
+                                    alt="Elegant White Lilies">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Elegant White Lilies</h5>
+                                    <p class="card-text text-muted">$55.00</p>
+                                    <a href="#" class="btn btn-outline-secondary rounded-pill">View</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <center>
+            <section class="footer">
+                <div class="footer-container">
+                    <div class="menu">
+                        <h3>Quick Links</h3>
+                        <a href="#">Home</a>
+                        <a href="#">About</a>
+                        <a href="#">Products</a>
+                        <a href="#">Review</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="menu">
+                        <h3>Extra Links</h3>
+                        <a href="#">My Account</a>
+                        <a href="#">My Order</a>
+                        <a href="#">My Favourite</a>
+                    </div>
+                    <div class="menu">
+                        <h3>Locations</h3>
+                        <a href="#">India</a>
+                        <a href="#">USA</a>
+                        <a href="#">Japan</a>
+                        <a href="#">France</a>
+                    </div>
+                    <div class="menu">
+                        <h3>Contact Info</h3>
+                        <a href="https://wa.link/zivoja">📞 +234-705-828-0944</a>
+                        <a href="https://www.gmail.com/joelsmiles780@gmail.com">📧 joelsmiles780@gmail.com</a>
+                    </div>
+                </div>
+                <center>
+                    <div class="end-text">
+                        <p>Designed By<span> Joel Smiles. </span>All Rights Reserved. Copyright © @2025.</p>
+                    </div>
+                </center>
+            </section>
+        </center>
+
+        <!-- Bootstrap JavaScript Bundle -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"
+            xintegrity="sha384-HwwtFjXWJ63iQ5k4f6F4x6I9rO8n6U8x7l9m2G8u7p3w5d5e5b3r5a1w6u7c4x9"
+            crossorigin="anonymous"></script>
+
+</body>
+
+</html>
